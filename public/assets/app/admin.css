@@ -1,0 +1,21 @@
+/*
+ * Override del admin (se carga al final). Los tokens --pa-* los trae el core
+ * (public/assets/paneladmin/paneladmin.css); aqui solo va lo propio del proyecto.
+ */
+
+/* theme-one (responsive.css) recorta con "..." el mensaje de las alertas de los modulos. */
+.alert.alert-dismissible p,
+.alert.alert-dismissible li {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+/* theme-one pisa el padding derecho (tambien en los flash del core) y el texto queda bajo la X. */
+.alert.alert-dismissible,
+.alert.inverse.alert-dismissible {
+  padding-right: 3rem;
+  overflow-wrap: anywhere;
+}
