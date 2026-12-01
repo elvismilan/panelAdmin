@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bf8b65bee4a12c89aa762dd244354c64",
+    "content-hash": "49eb1d2322f5f315db6d90fe2718b820",
     "packages": [
         {
             "name": "elvismilan/paneladmin-core",
-            "version": "v1.2.0",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:elvismilan/paneladmin-core.git",
-                "reference": "c117e00d2e9d51f8565f244da66a9106cbd52ab4"
+                "reference": "2b659ef36b8d22e35ff828f2bbd4875c27ed4f22"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elvismilan/paneladmin-core/zipball/c117e00d2e9d51f8565f244da66a9106cbd52ab4",
-                "reference": "c117e00d2e9d51f8565f244da66a9106cbd52ab4",
+                "url": "https://api.github.com/repos/elvismilan/paneladmin-core/zipball/2b659ef36b8d22e35ff828f2bbd4875c27ed4f22",
+                "reference": "2b659ef36b8d22e35ff828f2bbd4875c27ed4f22",
                 "shasum": ""
             },
             "require": {
@@ -116,7 +116,7 @@
                 "php",
                 "rbac"
             ],
-            "time": "2026-11-26T19:37:52+00:00"
+            "time": "2026-12-01T13:25:14+00:00"
         },
         {
             "name": "graham-campbell/result-type",

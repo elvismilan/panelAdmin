@@ -4,7 +4,7 @@ Guía actual del proyecto para desarrollo, operación y onboarding.
 
 ## Estado de esta guía
 
-Actualizada el **25 de noviembre de 2026**. panelAdmin consume `elvismilan/paneladmin-core` `^1.0` por Composer (no tiene carpeta `core/`) y es la **plantilla** de las webs nuevas: pasos en [NUEVO-PROYECTO.md](NUEVO-PROYECTO.md) y de despliegue en [DESPLIEGUE.md](DESPLIEGUE.md).
+Actualizada el **25 de noviembre de 2026**. panelAdmin consume `elvismilan/paneladmin-core` `^1.4` por Composer (no tiene carpeta `core/`) y es la **plantilla** de las webs nuevas: pasos en [NUEVO-PROYECTO.md](NUEVO-PROYECTO.md) y de despliegue en [DESPLIEGUE.md](DESPLIEGUE.md).
 
 ## 1. Resumen del sistema
 
@@ -245,7 +245,7 @@ vendor/bin/paneladmin rollback
 
 ### Migraciones
 
-- **Del core** (en el paquete, `core/0001` a `core/0009`): tablas `wr_*`, RBAC por defecto (grupo `Administrador`, grupo oculto `Developer`, sección `adm`) y `parametros`.
+- **Del core** (en el paquete, `core/0001` a `core/0010`): tablas `wr_*`, RBAC por defecto (grupo `Administrador`, grupo oculto `Developer`, sección `adm`) y `parametros`.
 - **Del proyecto** (`database/migrations/`):
   - `0001_create_content_tables`: `categorias`, `categoria_relacion`, `posts`, `contenidos`, `servicios`, `slider`, `galeria`, `galeria_foto`, `redes_sociales`.
   - `0002_create_testimonios_table` y `0003_create_contactos_table`.

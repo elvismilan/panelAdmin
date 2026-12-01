@@ -47,7 +47,7 @@
                                                class="<?= htmlspecialchars($adminFieldClass('fecha', 'datepicker-here form-control digits'), ENT_QUOTES, 'UTF-8') ?>"
                                                type="text"
                                                name="fecha"
-                                               data-language="en"
+                                               data-language="es"
                                                data-date-format="yyyy-mm-dd"
                                                autocomplete="off"
                                                value="<?= htmlspecialchars((string) ($form['fecha'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">

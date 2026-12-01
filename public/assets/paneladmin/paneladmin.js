@@ -190,6 +190,51 @@ option.classList.toggle('pa-hidden', term !== '' && option.getAttribute('data-pa
 select(input.value.trim());
 });
 }
+function initTypeFields() {
+each('[data-pa-type]', function (select) {
+function update() {
+each('[data-pa-types]', function (field) {
+var shown = field.getAttribute('data-pa-types').split(' ').indexOf(select.value) !== -1;
+field.classList.toggle('pa-hidden', !shown);
+}, select.form);
+}
+select.addEventListener('change', update);
+update();
+});
+}
+function initCheckGroups() {
+var boxes = 'input[type="checkbox"][name]';
+function sync() {
+each('[data-pa-check-all]', function (all) {
+var scope = all.closest('[data-pa-check-scope]');
+var total = scope.querySelectorAll(boxes).length;
+all.checked = total > 0 && scope.querySelectorAll(boxes + ':checked').length === total;
+});
+}
+function set(control, value) {
+each(boxes, function (box) {
+box.checked = value;
+}, control.closest('[data-pa-check-scope]'));
+sync();
+}
+each('[data-pa-check], [data-pa-check-all]', function (control) {
+control.hidden = false;
+});
+document.addEventListener('click', function (event) {
+var button = event.target.closest('[data-pa-check]');
+if (button) {
+set(button, button.getAttribute('data-pa-check') === '1');
+}
+});
+document.addEventListener('change', function (event) {
+var input = event.target;
+if (input.matches && input.matches('[data-pa-check-all]')) {
+set(input, input.checked);
+} else if (input.closest && input.closest('[data-pa-check-scope]')) {
+sync();
+}
+});
+}
 function initUserForm() {
 var select = document.querySelector('[data-pa-user-person]');
 if (!select) {
@@ -207,24 +252,140 @@ var invite = email !== '';
 if (!input) {
 return;
 }
-if (invite) {
-input.value = '';
-}
-input.disabled = invite;
 input.required = !invite;
 var group = input.closest('[data-pa-password-group]');
-if (group) {
-group.classList.toggle('pa-hidden', invite);
+var label = group ? group.querySelector('label') : null;
+if (label) {
+label.classList.toggle('pa-required', !invite);
 }
 });
 if (help) {
-help.textContent = invite
-? 'La persona tiene correo (' + email + '): se le enviará un enlace para que defina su contraseña.'
-: 'La persona no tiene correo: escribe la contraseña del usuario.';
+if (invite) {
+help.textContent = 'La persona tiene correo (' + email + '): si dejas la contraseña vacía, se le enviará un enlace para que la defina.';
+} else {
+help.textContent = select.value === '' ? '' : 'La persona no tiene correo: escribe la contraseña del usuario.';
+}
 }
 }
 select.addEventListener('change', update);
 update();
+}
+function initDatepickers() {
+var $ = window.jQuery;
+if (!$ || !$.fn || !$.fn.datepicker || !$.fn.datepicker.language) {
+return;
+}
+each('input[data-pa-datepicker]', function (input) {
+var value = input.value;
+var parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+input.type = 'text';
+input.value = value;
+input.placeholder = 'aaaa-mm-dd';
+var picker = $(input).datepicker({
+language: $.fn.datepicker.language.es ? 'es' : 'en',
+dateFormat: 'yyyy-mm-dd',
+autoClose: true,
+toggleSelected: false
+}).data('datepicker');
+if (picker && parts) {
+picker.selectDate(new Date(Number(parts[1]), Number(parts[2]) - 1, Number(parts[3])));
+}
+});
+}
+function initDropzones() {
+each('[data-pa-dropzone]', function (wrapper) {
+var input = wrapper.querySelector('input[type="file"]');
+var zone = wrapper.querySelector('[data-pa-zone]');
+var empty = wrapper.querySelector('[data-pa-zone-empty]');
+var image = wrapper.querySelector('[data-pa-zone-image]');
+var pick = wrapper.querySelector('[data-pa-zone-pick]');
+var clear = wrapper.querySelector('[data-pa-zone-clear]');
+var name = wrapper.querySelector('[data-pa-zone-name]');
+var remove = wrapper.querySelector('[data-pa-zone-remove]');
+if (!input || !zone || !empty || !image || !pick || !clear || !name) {
+return;
+}
+var current = image.getAttribute('src') || '';
+var currentName = name.textContent;
+function show(source) {
+if (source) {
+image.src = source;
+} else {
+image.removeAttribute('src');
+}
+image.hidden = !source;
+empty.hidden = !!source;
+}
+function refresh() {
+var file = input.files && input.files[0];
+if (file) {
+if (remove) {
+remove.checked = false;
+}
+name.textContent = file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
+clear.hidden = false;
+if (!/^image\//.test(file.type)) {
+show('');
+return;
+}
+var reader = new FileReader();
+reader.onload = function () {
+if (input.files && input.files[0] === file) {
+show(String(reader.result));
+}
+};
+reader.readAsDataURL(file);
+return;
+}
+var removed = !!remove && remove.checked;
+show(removed ? '' : current);
+name.textContent = removed ? 'La imagen se quitará al guardar.' : currentName;
+clear.hidden = removed || !current;
+}
+input.classList.add('pa-hidden');
+pick.hidden = false;
+if (remove) {
+remove.closest('[data-pa-zone-remove-group]').classList.add('pa-hidden');
+}
+zone.classList.add('pa-dropzone__zone--active');
+input.addEventListener('change', refresh);
+[zone, pick].forEach(function (control) {
+control.addEventListener('click', function () {
+input.click();
+});
+});
+clear.addEventListener('click', function () {
+if (input.files && input.files[0]) {
+input.value = '';
+} else if (remove) {
+remove.checked = true;
+}
+refresh();
+pick.focus();
+});
+['dragenter', 'dragover'].forEach(function (type) {
+zone.addEventListener(type, function (event) {
+event.preventDefault();
+zone.classList.add('pa-dropzone__zone--over');
+});
+});
+zone.addEventListener('dragleave', function () {
+zone.classList.remove('pa-dropzone__zone--over');
+});
+zone.addEventListener('drop', function (event) {
+event.preventDefault();
+zone.classList.remove('pa-dropzone__zone--over');
+var file = event.dataTransfer && event.dataTransfer.files[0];
+if (!file || !/^image\//.test(file.type)) {
+return;
+}
+var transfer = new window.DataTransfer();
+transfer.items.add(file);
+input.files = transfer.files;
+refresh();
+});
+refresh();
+});
 }
 function initForms() {
 document.addEventListener('submit', function (event) {
@@ -389,7 +550,11 @@ initPreferences();
 }
 initPasswordToggles();
 initUploads();
+initDropzones();
+initDatepickers();
 initIconPickers();
+initTypeFields();
+initCheckGroups();
 initUserForm();
 initForms();
 initFlashes();

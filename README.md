@@ -1,6 +1,6 @@
 # PanelAdmin (plantilla)
 
-Plantilla de las webs nuevas: admin MVC en PHP 8.3+ con login, RBAC por módulo y tarea, módulos de contenido (Blog, Contenidos, Redes, Slider, Galerías, Servicios, Testimonios, Contacto) y un sitio público mínimo. El core (`elvismilan/paneladmin-core` `^1.0`) se instala por Composer y vive en `vendor/`; este repo solo tiene el código del proyecto.
+Plantilla de las webs nuevas: admin MVC en PHP 8.3+ con login, RBAC por módulo y tarea, módulos de contenido (Blog, Contenidos, Redes, Slider, Galerías, Servicios, Testimonios, Contacto) y un sitio público mínimo. El core (`elvismilan/paneladmin-core` `^1.4`) se instala por Composer y vive en `vendor/`; este repo solo tiene el código del proyecto.
 
 - **Crear una web nueva desde aquí:** [`docs/NUEVO-PROYECTO.md`](docs/NUEVO-PROYECTO.md)
 - **Subir a producción:** [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md)
@@ -23,7 +23,7 @@ vendor/bin/paneladmin migrate
 vendor/bin/paneladmin admin:create --group=Developer
 ```
 
-`migrate` aplica primero las migraciones del core (`core/0001` a `core/0009`, que cargan el RBAC por defecto y el grupo oculto `Developer`) y después las del proyecto (`database/migrations/`). Después se entra en `/login`.
+`migrate` aplica primero las migraciones del core (`core/0001` a `core/0010`, que cargan el RBAC por defecto y el grupo oculto `Developer`) y después las del proyecto (`database/migrations/`). Después se entra en `/login`.
 
 ## Comandos
 

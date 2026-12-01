@@ -25,11 +25,11 @@ $errorList = array_values(array_unique($errorList));
             <div class="alert alert-danger inverse alert-dismissible fade show" role="alert" data-auto-dismiss="10000">
                 <i class="icon-thumb-down"></i>
                 <?php if (count($errorList) === 1): ?>
-                    <p><?= $errorList[0] ?></p>
+                    <p><?= htmlspecialchars($errorList[0], ENT_QUOTES, 'UTF-8') ?></p>
                 <?php else: ?>
                     <ul class="mb-0 ps-3">
                         <?php foreach ($errorList as $message): ?>
-                            <li><?= $message ?></li>
+                            <li><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></li>
                         <?php endforeach; ?>
                     </ul>
                 <?php endif; ?>
